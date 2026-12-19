@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'bike_select_screen.dart';
 import 'build_screen.dart';
 
 /// Ana menü. Henüz yapılmamış bölümler "Yakında" olarak görünür.
@@ -40,8 +41,18 @@ class MainMenu extends StatelessWidget {
                   ),
                   const SizedBox(height: 32),
                   _MenuButton(
+                    key: const Key('play'),
+                    icon: Icons.directions_bike,
+                    label: 'OYNA',
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const BikeSelectScreen(),
+                      ),
+                    ),
+                  ),
+                  _MenuButton(
                     icon: Icons.construction,
-                    label: 'Dünyanı Kur',
+                    label: 'Parkını Kur',
                     onPressed: () => Navigator.of(context).push(
                       MaterialPageRoute<void>(
                         builder: (_) => const BuildScreen(),
@@ -49,10 +60,6 @@ class MainMenu extends StatelessWidget {
                     ),
                   ),
                   const _MenuButton(icon: Icons.person, label: 'Karakter'),
-                  const _MenuButton(
-                    icon: Icons.directions_bike,
-                    label: 'Sür ve Hareket Yap',
-                  ),
                   const _MenuButton(
                     icon: Icons.location_city,
                     label: 'Şehri Keşfet',
@@ -68,7 +75,12 @@ class MainMenu extends StatelessWidget {
 }
 
 class _MenuButton extends StatelessWidget {
-  const _MenuButton({required this.icon, required this.label, this.onPressed});
+  const _MenuButton({
+    super.key,
+    required this.icon,
+    required this.label,
+    this.onPressed,
+  });
 
   final IconData icon;
   final String label;

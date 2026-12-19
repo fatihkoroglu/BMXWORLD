@@ -5,64 +5,47 @@ spor hareketlerinin buluştuğu bir mobil oyun.
 
 ## Teknik temel
 
-- **Flutter + [Flame](https://flame-engine.org)**, izometrik **2.5D** görünüm
-  (Fatih'in seçimi, 2026-12-19). Telefonda akıcı, kurma ve park tasarımı için
-  doğal bir bakış açısı.
-- `lib/world/` motordan bağımsızdır (harita, yapılar, puan, kayıt). İleride
-  gerçek 3D'ye (ör. `flutter_scene`) geçilirse yalnızca `lib/game/` değişir.
-- `lib/game/` Flame sahneleri, `lib/ui/` Flutter menüleri ve araç çubukları.
+- **Flutter + [Flame](https://flame-engine.org)**.
+- Sürüş: **yandan görünüş, fizikli** (Fatih'in seçimi, 2026-12-19). Bisiklet
+  fiziği `lib/ride/` altında saf Dart (Verlet, iki tekerlek + parkur çizgisi),
+  native bağımlılık yok, testlerle doğrulanıyor.
+- Park kurma ekranı izometrik 2.5D (`lib/world/`, `lib/game/park_builder_game.dart`);
+  şimdilik ikinci planda.
 
 ## Aşamalar
 
-### 0. İskelet ✅ (bu PR)
-- Ana menü
-- Boş arazi (20×20 izometrik grid), kaydırma ve yakınlaştırma
-- Yapı yerleştir / taşı / kaldır: BMX parkı, kaykay parkı, sanat atölyesi,
-  kafeterya, rampa, ağaç
-- Puan sistemi (yapılar puanla alınır, kaldırınca iade)
-- İlk görev: dört temel yapıyı kur
-- Dünya cihazda otomatik kaydedilir
+### 1. Oynanabilir BMX sürüşü ✅ (bu PR)
+- Açılışta bisiklet seçimi: Klasik BMX, Yarış, Neon Freestyle (hız, zıplama,
+  takla değerleri farklı)
+- Kaykay parkı: iki uçta quarter pipe, kicker, funbox, table top atlama,
+  pump dalgaları
+- Pedal, fren, zıplama (bunny hop), öne/arkaya yatma, 180 dönüş
+- Puan: Backflip / Frontflip (double, triple), 180/360, büyük uçuş,
+  havada kalma, kombo çarpanı; düşünce bekleyen puan kaybolur
+- En iyi skor cihazda saklanır; klavye desteği (tarayıcı)
 
-### 1. Sürüş ve hareketler (BMX)
-- Park içinde karakteri sürme (sanal joystick + zıplama/hile tuşları)
-- Zıplama, dönüş (180/360), takla, rampadan uçuş
-- Flame fizik (forge2d) ile rampa ve iniş; kötü inişte düşme
-- Hareket puanı + kombo çarpanı
+### 2. Daha fazla hareket ve parkur
+- Grind (ray ve kenar kayma), manual/wheelie puanı, tailwhip, barspin
+- Yeni parkurlar: sokak, dirt jump, bowl
+- Görevler: "En yüksek rampadan atla", "Double backflip yap" vb.
 
-### 2. Kaykay
-- Kayma (grind), ollie, kickflip, engel aşma
-- Hareket zincirleri ve kombo listesi
+### 3. Kaykay
+- Kaykay seçimi ve fiziği: ollie, kickflip, grind, kombolar
 
-### 3. Karakter özelleştirme
-- Kıyafet, kask, bisiklet, kaykay seçimi
-- Katmanlı sprite sistemi (gövde + kıyafet + kask + araç)
-- Çıkartmalar (ör. neon kask, yarış bisikleti)
+### 4. Karakter özelleştirme
+- Kıyafet, kask, bisiklet rengi ve çıkartmalar (neon kask, yarış bisikleti)
 
-### 4. Park tasarımını değiştirme (detaylı)
-- Parkın içine girip rampa, ray, havuz parçaları yerleştirme
-- Döndürme, kopyalama, geri al
+### 5. Ses, efekt ve görsel cila
+- Müzik, tekerlek ve iniş sesleri, toz efekti, akıcı sürücü animasyonu
 
-### 5. Sanat atölyesi
-- Bisiklet ve kask boyama, graffiti duvarı, logo editörü
-- Tasarımlar karakter ve parka uygulanır
+### 6. Kendi parkını kur
+- Mevcut kurma ekranını sürüşe bağlamak: rampaları yerleştir, sonra sür
 
-### 6. Kafeterya
-- Puanla yiyecek, dekor, müzik ve ekipman açma
-- Mağaza ekranı ve envanter
+### 7. Şehir keşfi, sanat atölyesi, kafeterya
+- Şehirde gizli noktalar, graffiti ve kask tasarımı, puanla eşya alma
 
-### 7. Şehir keşfi ve görevler
-- Parkın dışında sokaklar, binalar, gizli bölgeler
-- Görev sistemi: "En yüksek rampadan atla", "Yeni bir BMX hareketi öğren",
-  "Atölyede kendi tasarımını yap", "Şehirde gizli noktayı bul"
-- Keşfettikçe yeni görevler açılır
-
-### 8. Görsel cila
-- Geometrik kutular yerine renkli, çizilmiş sprite'lar
-- Akıcı karakter animasyonları, efektler ve müzik
-
-### 9. Çok oyunculu (gelecek)
+### 8. Çok oyunculu (gelecek)
 - BMX ve kaykay yarışları, en iyi hareket yarışması
-- Hesap ve bulut kaydı (ör. Firebase), arkadaş listesi
 
 ## Çalıştırma
 
